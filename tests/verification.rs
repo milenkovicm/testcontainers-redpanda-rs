@@ -12,7 +12,7 @@ mod test {
 
         let instance = container.start().await.unwrap();
         let bootstrap_servers = format!(
-            "localhost:{}",
+            "127.0.0.1:{}",
             instance.get_host_port_ipv4(REDPANDA_PORT).await.unwrap()
         );
         log::info!("bootstrap servers: {bootstrap_servers}");
@@ -31,7 +31,7 @@ mod test {
 
         let instance = container.start().await.unwrap();
         let bootstrap_servers = format!(
-            "localhost:{}",
+            "127.0.0.1:{}",
             instance.get_host_port_ipv4(REDPANDA_PORT).await.unwrap()
         );
 
@@ -66,7 +66,7 @@ mod test {
 
         let instance = container.start().await.unwrap();
         let address_admin_api = format!(
-            "http://localhost:{}/v1",
+            "http://127.0.0.1:{}/v1",
             instance.get_host_port_ipv4(ADMIN_PORT).await.unwrap()
         );
 
@@ -82,7 +82,7 @@ mod test {
 
         let instance = container.start().await.unwrap();
         let address_schema_registry = format!(
-            "http://localhost:{}/v1",
+            "http://127.0.0.1:{}/v1",
             instance.get_host_port_ipv4(SCHEMA_REGISTRY_PORT).await.unwrap()
         );
 
@@ -101,7 +101,7 @@ mod test {
 
         let instance = container.start().await.unwrap();
         let bootstrap_servers = format!(
-            "localhost:{}",
+            "127.0.0.1:{}",
             instance.get_host_port_ipv4(REDPANDA_PORT).await.unwrap()
         );
         log::info!("bootstrap servers: {bootstrap_servers}");

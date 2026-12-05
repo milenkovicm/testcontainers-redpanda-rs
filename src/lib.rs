@@ -120,7 +120,7 @@ impl Image for Redpanda {
         Ok(vec![
             ExecCommand::new(vec![
                 "sh", "-c",
-                format!("echo '/usr/bin/rpk redpanda start --mode dev-container  --node-id 0 --set redpanda.auto_create_topics_enabled=true --kafka-addr INTERNAL://0.0.0.0:29092,EXTERNAL://0.0.0.0:9092 --advertise-kafka-addr INTERNAL://localhost:29092,EXTERNAL://localhost:{}' > {START_SCRIPT}", state.host_port_ipv4(ContainerPort::Tcp(REDPANDA_PORT)).unwrap()).as_str()
+                format!("echo '/usr/bin/rpk redpanda start --mode dev-container  --node-id 0 --set redpanda.auto_create_topics_enabled=true --kafka-addr INTERNAL://0.0.0.0:29092,EXTERNAL://0.0.0.0:9092 --advertise-kafka-addr INTERNAL://localhost:29092,EXTERNAL://127.0.0.1:{}' > {START_SCRIPT}", state.host_port_ipv4(ContainerPort::Tcp(REDPANDA_PORT)).unwrap()).as_str()
             ]).with_container_ready_conditions(
                 vec![
                     WaitFor::Log(LogWaitStrategy::stderr("Initialized cluster_id to "))
