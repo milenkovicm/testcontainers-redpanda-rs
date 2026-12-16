@@ -2,7 +2,7 @@
 
 use testcontainers::{
     ContainerRequest, Image, ImageExt, TestcontainersError,
-    core::{ContainerPort, ContainerState, ExecCommand, WaitFor, wait::LogWaitStrategy},
+    core::{ContainerPort, ContainerState, ExecCommand, ImageSelection, WaitFor, wait::LogWaitStrategy},
 };
 
 pub use testcontainers;
@@ -96,8 +96,8 @@ impl Image for Redpanda {
         .into_iter()
     }
 
-    fn tag(&self) -> &str {
-        TAG
+    fn image_selection(&self) -> ImageSelection {
+        ImageSelection::from_tag(TAG)
     }
 
     fn ready_conditions(&self) -> Vec<testcontainers::core::WaitFor> {
